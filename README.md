@@ -1,6 +1,6 @@
 # T1 (13.10.2026)
 - App erzeugt
-- Themen siehe Commit zu T1 (u.a.: Gradle, SDK, AVD, Logcat, Manifest, Layout-File, Views, Viegroups)
+- Themen siehe Commit zu T1 (u.a.: Gradle, SDK, AVD, Logcat, Manifest, Layout-File, Views, Viewgroups)
 
 # T2 (27.10.2026)
 - Projektstruktur
@@ -20,5 +20,9 @@
 - Hinweis: Der nicht funktionierende Link für Password-Reset 
 und Mail-Verification funktionierte einen Tag später wie erwartet. 
 Der Grund war ein fehlender Api-Key im Link von Google. Die Ursache ist mir nicht bekannt ):
+
+# Homework PostActivity (Commit vom 7.12.2026)
+- mit PostActivity.java
+- Logs in Custom*.java  entfernt als Vorbereitung für VL am 08.12.
 
 

@@ -52,7 +52,7 @@ public class MainActivity extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
 
         // TODO: Testdaten erzeugen; remove later
-        ArrayList<Post> postList = Testdata.createPostList(3);
+        ArrayList<Post> postList = Testdata.createPostList(100);
 
         // Manage Recycler View and Adapter
         // Manage the adapter with testdata
@@ -210,7 +210,7 @@ public class MainActivity extends AppCompatActivity {
         super.onStart();
         FirebaseUser user = mAuth.getCurrentUser();
         if (user == null) {
-            Intent intent = new Intent(this, SignInActivity.class);
+            Intent intent = new Intent(this, PostActivity.class);
             startActivity( intent );
         }
         Log.d(TAG, "onStart");

@@ -1,5 +1,6 @@
 package de.hawlandshut.pluto27_gkw;
 
+import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 
