@@ -190,12 +190,6 @@ public class MainActivity extends AppCompatActivity {
         }
 
 
-
-
-
-
-
-
         if (item.getItemId() == R.id.mainMenuHelp) {
             Toast.makeText(getApplicationContext(), "Help clicked", Toast.LENGTH_LONG).show();
         }
@@ -211,7 +205,7 @@ public class MainActivity extends AppCompatActivity {
         FirebaseUser user = mAuth.getCurrentUser();
         if (user == null) {
             Intent intent = new Intent(this, PostActivity.class);
-            startActivity( intent );
+            //startActivity( intent );
         }
         Log.d(TAG, "onStart");
     }
