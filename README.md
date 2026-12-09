@@ -25,4 +25,10 @@ Der Grund war ein fehlender Api-Key im Link von Google. Die Ursache ist mir nich
 - mit PostActivity.java
 - Logs in Custom*.java  entfernt als Vorbereitung für VL am 08.12.
 
+# T5 (08.12.2026)
+- Auth-Funktionen aus MainActivity verteilt
+- Flows eingerichtet
+- Firestore angebunden
+- Write aus PostActivity.java
+
 

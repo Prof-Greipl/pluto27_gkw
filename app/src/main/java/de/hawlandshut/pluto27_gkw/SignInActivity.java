@@ -15,6 +15,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 public class SignInActivity extends AppCompatActivity implements View.OnClickListener {
 
@@ -56,8 +57,22 @@ public class SignInActivity extends AppCompatActivity implements View.OnClickLis
         mEmail.setText("fhgreipl@gmail.com");
         mPassword.setText("123456");
 
+
         // Initialize Firebase Auth
         mAuth = FirebaseAuth.getInstance();
+
+
+    }
+
+    @Override
+    protected void onStart() {
+        Log.d(TAG,"onStart");
+        // Check if user is signed in (non-null) and update UI accordingly.
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user != null) {
+            finish();
+        }
+        super.onStart();
     }
 
     @Override
@@ -68,11 +83,23 @@ public class SignInActivity extends AppCompatActivity implements View.OnClickLis
         }
 
         if (i == R.id.signin_button_reset_password){
-            doResetPassword();
+            mAuth.sendPasswordResetEmail(mEmail.getText().toString()).addOnCompleteListener(
+                    this, task -> {
+                        if (task.isSuccessful()) {
+                            // Sign in success, update UI with the signed-in user's information
+                            Toast.makeText(getApplicationContext(), "Password reset email sent", Toast.LENGTH_LONG).show();
+                            Log.d(TAG, "Password reset email sent");
+                        } else {
+                            // If sign in fails, display a message to the user.
+                            Log.w(TAG, "Password reset email failed", task.getException());
+                            Toast.makeText(getApplicationContext(), "Password reset email failed", Toast.LENGTH_LONG).show();
+                        }
+                    });
         }
 
         if (i == R.id.signin_button_register){
-            doRegister();
+            Intent intent = new Intent(this, CreateAccountActivity.class);
+            startActivity( intent );
         }
     }
 
